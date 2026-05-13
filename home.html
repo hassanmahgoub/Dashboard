@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Interactive Professional Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+
+  <div class="sidebar" id="sidebar">
+
+    <div class="logo">Dashboard</div>
+
+    <ul class="menu">
+      <li><a href="#" class="menu-link active">🏠 <span>Home</span></a></li>
+      <li><a href="#" class="menu-link">📊 <span>Analytics</span></a></li>
+      <li><a href="#" class="menu-link">👥 <span>Users</span></a></li>
+      <li><a href="#" class="menu-link">💬 <span>Messages</span></a></li>
+      <li><a href="#" class="menu-link">⚙️ <span>Settings</span></a></li>
+    </ul>
+
+  </div>
+
+  <!-- Main -->
+
+  <div class="main" id="main">
+
+    <!-- Topbar -->
+
+    <div class="topbar">
+
+      <div class="left-top">
+
+        <button class="toggle-btn" id="toggleBtn">
+          ☰
+        </button>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search project...">
+        </div>
+
+      </div>
+
+      <div class="profile">
+        <button class="toggle-btn" id="darkModeBtn">🌙</button>
+        <img src="https://i.pravatar.cc/100" alt="">
+        <h4>Hassan</h4>
+      </div>
+
+    </div>
+
+    <!-- Cards -->
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Total Revenue</h3>
+        <h1 id="revenue">$24,500</h1>
+      </div>
+
+      <div class="card">
+        <h3>New Users</h3>
+        <h1 id="users">1,240</h1>
+      </div>
+
+      <div class="card">
+        <h3>Projects</h3>
+        <h1 id="projects">32</h1>
+      </div>
+
+      <div class="card">
+        <h3>Performance</h3>
+        <h1 id="performance">89%</h1>
+      </div>
+
+    </div>
+
+    <!-- Table -->
+
+    <div class="table-section">
+
+      <h2>Recent Projects</h2>
+
+      <table id="projectTable">
+
+        <thead>
+          <tr>
+            <th>Project</th>
+            <th>Client</th>
+            <th>Status</th>
+            <th>Deadline</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>Finance Dashboard</td>
+            <td>Google</td>
+            <td><span class="status completed">Completed</span></td>
+            <td>12 May 2026</td>
+          </tr>
+
+          <tr>
+            <td>E-commerce App</td>
+            <td>Amazon</td>
+            <td><span class="status pending">Pending</span></td>
+            <td>25 May 2026</td>
+          </tr>
+
+          <tr>
+            <td>Mobile Banking UI</td>
+            <td>PayPal</td>
+            <td><span class="status completed">Completed</span></td>
+            <td>30 May 2026</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- JavaScript -->
+
+  <script>
+
+    // Sidebar Toggle
+
+    const toggleBtn = document.getElementById("toggleBtn");
+    const sidebar = document.getElementById("sidebar");
+    const main = document.getElementById("main");
+
+    toggleBtn.onclick = () => {
+      sidebar.classList.toggle("active");
+      main.classList.toggle("active");
+    };
+
+    // Dark Mode
+
+    const darkModeBtn = document.getElementById("darkModeBtn");
+
+    darkModeBtn.onclick = () => {
+      document.body.classList.toggle("dark-mode");
+
+      if(document.body.classList.contains("dark-mode")){
+        darkModeBtn.innerHTML = "☀️";
+      } else {
+        darkModeBtn.innerHTML = "🌙";
+      }
+    };
+
+    // Menu Active State
+
+    const menuLinks = document.querySelectorAll(".menu-link");
+
+    menuLinks.forEach(link => {
+      link.addEventListener("click", () => {
+
+        menuLinks.forEach(item => {
+          item.classList.remove("active");
+        });
+
+        link.classList.add("active");
+
+      });
+    });
+
+    // Search Filter
+
+    const searchInput = document.getElementById("searchInput");
+
+    searchInput.addEventListener("keyup", () => {
+
+      const filter = searchInput.value.toLowerCase();
+
+      const rows = document.querySelectorAll("#projectTable tbody tr");
+
+      rows.forEach(row => {
+
+        const text = row.innerText.toLowerCase();
+
+        row.style.display = text.includes(filter)
+          ? ""
+          : "none";
+
+      });
+
+    });
+
+    // Card Click Alert
+
+    const cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+
+      card.addEventListener("click", () => {
+
+        alert("Dashboard card clicked!");
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
